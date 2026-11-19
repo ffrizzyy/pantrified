@@ -618,9 +618,9 @@ Pipeline: GitHub Actions runs lint, type check, unit tests, contract tests, pip-
 Rollback: Cloud Run keeps prior revisions, so traffic moves back to the previous revision in under 5 minutes with one command. Database changes are additive and stay backward compatible for one release. Model files are versioned by checksum, and the previous file stays in the bucket.
 
 Launch checklist:
-- [ ] Privacy policy, terms, and cookie policy pages live and linked.
-- [ ] Consent banner working, analytics off by default.
-- [ ] Deletion and export tested end to end.
+- [x] Privacy policy, terms, and cookie policy pages live and linked.
+- [x] Consent banner working, analytics off by default.
+- [x] Deletion and export tested end to end.
 - [ ] Security audit complete, confirmed high findings closed.
 - [ ] Monitoring, alerts, and the cost cap active.
 - [ ] Rollback tested on production.

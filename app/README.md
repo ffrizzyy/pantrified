@@ -43,6 +43,7 @@ The build is a static export, so any static host works. Installability needs HTT
 | Light / dark theme, Indonesian / English UI | Real, light is the default; preferences are stored on the device |
 | Desktop 3D hero (three.js) | Real, decorative only, pauses offscreen |
 | Local persistence, analytics consent gate, data export, delete | Real |
+| Privacy, terms, and cookie pages | Real, bilingual static routes; account-free demo, no legal advice |
 | Ingredient detection | **Simulated.** `lib/detect.ts` hashes the file and replays a seeded fridge scene. The image is never read or uploaded. |
 
 Replacing the detector means swapping `detectUpload()` for a call to the model service in the PRD (FastAPI + ONNX). Everything downstream already consumes `DetectionResult`.
@@ -51,13 +52,16 @@ Replacing the detector means swapping `detectUpload()` for a call to the model s
 
 ```
 app/
-  app/            layout, page, global styles (all design tokens live in globals.css)
-  components/     App shell, DesktopSidebar, ShareCard, Icon, FoodArt, Ring, Sheet, Pwa
+  app/            layout, page, legal routes (/privasi, /syarat, /cookie),
+                  global styles (all design tokens live in globals.css)
+  components/     App shell, DesktopSidebar, ConsentBar, LegalPage, ShareCard,
+                  Icon, FoodArt, Ring, Sheet, Pwa
   components/screens/  Home, Review, Constraints, Plans, Detail, Grocery, Settings
   components/three/    PantryScene (three.js desktop hero)
-  lib/            copy (matching ID/EN dictionaries), ui (theme + locale provider),
-                  types, data (150 ingredients, 150 recipes, 150 prices),
-                  ingredients (alias search), basePath, detect, plan, format, store, useMedia
+  lib/            copy (matching ID/EN dictionaries), legal (bilingual policy text),
+                  ui (theme + locale provider), types, data (150 ingredients,
+                  150 recipes, 150 prices), ingredients (alias search), basePath,
+                  detect, plan, format, store, useMedia
   public/         manifest, service worker, icon.svg (logo and favicon)
   scripts/        make_icons.py, validate-data.ts, shot.mjs, shot-desktop.mjs, check.mjs, responsive.mjs
 ```
@@ -66,6 +70,8 @@ app/
 
 - **All UI copy lives in `lib/copy.ts`.** Brand, nav, screen titles, button labels, toasts, share-card text, and a11y labels come from two dictionaries with an identical shape: `id` (default) and `en`. Recipe and ingredient content stays in `lib/data.ts`. Components read the active dictionary through `useCopy()` from `lib/ui.tsx`; the exported `copy` constant is the Indonesian default for modules that run outside React.
 - **Theme and language are device preferences.** `lib/ui.tsx` stores `pantrified.theme` and `pantrified.locale`, updates `<html lang>` and `data-theme`, and keeps light mode as the default until the user chooses dark. A small pre-hydration script in `app/layout.tsx` applies both before first paint.
+- **Consent gates the activity log.** `profile.consent` defaults to `false`, and `log()` records nothing until it is true. A first-run bar on Home asks once; the answer is remembered in `profile.consentDecided`. Settings can change it later, and delete-all clears both so the prompt returns. Nothing leaves the device either way.
+- **Policies are static pages, not part of the app shell.** `lib/legal.ts` holds the ID/EN privacy, terms, and cookie text, `components/LegalPage.tsx` renders it with its own top bar and language switch, and the routes are `/privasi/`, `/syarat/`, and `/cookie/`. Settings links to all three. The service worker caches each visited page, so they open offline after the first visit.
 - **The app icon is the logo.** `public/icon.svg` is the favicon, the mobile home mark, and the desktop sidebar mark, so branding stays consistent with the installed app.
 - **Sample fridges use emoji cards.** The three sample-card illustrations and start-sheet thumbnails are emoji (`🍳`, `🍚`, `🥗`) defined with the sample labels in `lib/copy.ts`, so they translate with the interface.
 - **Ingredient search understands aliases.** `lib/ingredients.ts` normalizes case, punctuation, and spacing, then matches names and aliases such as `tempeh`, `chayote`, or `scallion`, so English or informal Indonesian still finds the right row.
@@ -82,9 +88,10 @@ app/
 npm run validate:data          # data integrity: IDs, units, prices, dates, coverage
 node scripts/shot.mjs          # mobile flow incl. empty state, writes shots/*.png, fails on console errors
 node scripts/shot-desktop.mjs  # 1440×900 flow incl. 3D hero and share card, writes shots/desk-*.png
-node scripts/check.mjs         # 36 checks: PWA, offline, flow, clipboard, CSV, persistence,
-                               # review states, alias search, plan labels, desktop shell,
-                               # 3D canvas, share card size + PNG download
+node scripts/check.mjs         # 47 checks: PWA, offline, flow, clipboard, CSV, persistence,
+                               # review states, alias search, plan labels, consent bar,
+                               # legal pages, desktop shell, 3D canvas, share card size
+                               # + PNG download
 node scripts/responsive.mjs    # 320/360/768/1024/1200 audit: overflow, label, target size,
                                # writes shots/resp-*.png
 ```
@@ -104,3 +111,4 @@ Run them one at a time: `python -m http.server` is single-threaded, so parallel 
 - Prices are one sample table of 150 rows dated 2026-10-27, not a live feed.
 - The English interface translates UI copy only; recipe, ingredient, and dish names remain Indonesian.
 - No accounts, no sync, no push notifications.
+- The privacy, terms, and cookie pages describe this demo honestly but are portfolio text, not reviewed legal advice. They are dated 2026-11-20 and should be reviewed before any commercial launch.

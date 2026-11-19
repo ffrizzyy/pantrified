@@ -2,6 +2,8 @@
 
 import { INGREDIENTS, RECIPES } from "@/lib/data";
 import { dateLabel, toolLabel } from "@/lib/format";
+import { LEGAL_PATHS } from "@/lib/legal";
+import { withBasePath } from "@/lib/basePath";
 import { useUi } from "@/lib/ui";
 import type { Profile } from "@/lib/types";
 import { Icon } from "../Icon";
@@ -45,7 +47,7 @@ export function Settings({
                   aria-checked={profile.consent}
                   aria-label={copy.a11y.analytics}
                   className={`switch ${profile.consent ? "on" : ""}`}
-                  onClick={() => onChange({ consent: !profile.consent })}
+                  onClick={() => onChange({ consent: !profile.consent, consentDecided: true })}
                 >
                   <span />
                 </button>
@@ -157,6 +159,20 @@ export function Settings({
             <strong>{copy.brand.version}</strong>
             <p className="muted small">{copy.settings.aboutBody(dateLabel(priceDate, locale))}</p>
             <p className="fine">{copy.settings.aboutFine(RECIPES.length, INGREDIENTS.length)}</p>
+            <nav className="legal-links" aria-label={copy.settings.legalTitle}>
+              <a href={withBasePath(LEGAL_PATHS.privacy)}>
+                {copy.settings.legalPrivacy}
+                <Icon name="chevron" size={16} />
+              </a>
+              <a href={withBasePath(LEGAL_PATHS.terms)}>
+                {copy.settings.legalTerms}
+                <Icon name="chevron" size={16} />
+              </a>
+              <a href={withBasePath(LEGAL_PATHS.cookies)}>
+                {copy.settings.legalCookies}
+                <Icon name="chevron" size={16} />
+              </a>
+            </nav>
           </section>
         </section>
       </div>

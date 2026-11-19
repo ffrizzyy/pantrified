@@ -17,6 +17,10 @@ const shot = (name) => page.screenshot({ path: `shots/desk-${name}.png` });
 
 await page.goto(BASE, { waitUntil: "networkidle" });
 await page.waitForTimeout(1800);
+if (await page.locator(".consent-bar").isVisible()) {
+  await page.getByRole("button", { name: "Nanti saja" }).click();
+  await page.waitForTimeout(300);
+}
 
 const scene = await page.locator(".hero-scene canvas").count();
 const sceneBox = await page.locator(".hero-scene").boundingBox();

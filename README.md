@@ -44,12 +44,18 @@ Pantrified does exactly that, in Indonesian or English, with Jakarta price data.
 | [<img src="docs/screenshots/mobile-settings.png" width="200" alt="Appearance and language controls in Settings" />](docs/screenshots/mobile-settings.png) | [<img src="docs/screenshots/mobile-dark-en.png" width="200" alt="Dark mode with the English interface" />](docs/screenshots/mobile-dark-en.png) |
 | Theme and language controls | Dark mode, English UI |
 
+| Consent & policies | |
+| :---: | :---: |
+| [<img src="docs/screenshots/mobile-consent.png" width="200" alt="First-run consent bar on the home screen" />](docs/screenshots/mobile-consent.png) | [<img src="docs/screenshots/mobile-privacy.png" width="200" alt="Privacy policy page in Indonesian" />](docs/screenshots/mobile-privacy.png) |
+| Analytics off until you allow it | Privacy, terms, and cookies in-app |
+
 ## Highlights
 
 - **Budget as a hard constraint.** The planner scores recipes on pantry fit, cost, calories, diet, cook time, and equipment, then shows the three best options. Pack rounding and missing-only costing keep the total honest.
 - **Human in the loop.** The detector never silently decides. Low-confidence rows get an amber `?`, a "perlu dicek" tag, and a count in the header.
 - **Light and dark, Indonesian or English.** Light mode is the default for everyone. Both preferences live in Settings and persist on the device; the English interface translates UI copy only, while recipe and ingredient names stay Indonesian.
 - **Local-first and offline-ready.** No account, no backend, no upload. State lives in `localStorage`; the service worker keeps the shell usable offline.
+- **Consent before anything is recorded.** Activity history is off until the user allows it in a first-run prompt or Settings, and the toggle says plainly that events stay on the device. Privacy, terms, and cookie pages ship in both languages at `/privasi/`, `/syarat/`, and `/cookie/`.
 - **Designed for Indonesian kitchens.** Indonesian copy, rupiah formatting, local dishes and ingredients, and a fresh market visual language: cream paper, olive, sage, and orange in light mode, olive-black and lime in dark mode, Fraunces headings, Plus Jakarta Sans UI.
 - **Two real layouts.** A 390px-first mobile flow with a tab bar and sticky CTAs, and a desktop shell from 1024px with a sidebar, rails, a three.js pantry still-life, and a two- or three-column plan grid.
 - **Finishing touches that ship.** The app icon doubles as the in-page logo, sample fridges use emoji cards, and exports cover WhatsApp text, CSV, a 1080×1350 fabric.js share card, analytics consent, data export, and delete-everything.
@@ -78,7 +84,7 @@ npm run validate:data
 | Share card | fabric.js, drawn locally at 1080×1350 and exported as PNG |
 | Persistence | `localStorage` (`pantrified.v1`, plus theme and locale keys), service worker, web app manifest |
 | Hosting | GitHub Pages via GitHub Actions, built with `/pantrified` base path |
-| QA | Data validator before every build, 36 Playwright flow/offline/PWA checks, responsive audit at 320–1200px |
+| QA | Data validator before every build, 47 Playwright flow/offline/PWA/consent checks, responsive audit at 320–1200px |
 
 There are no runtime environment variables, API keys, or servers. Any static host works; installability needs HTTPS or `localhost`.
 
@@ -105,7 +111,7 @@ npm run preview        # serves out/ at http://127.0.0.1:4173/
 ```bash
 cd app
 npm run validate:data  # ingredients, prices, recipes: IDs, units, price math, coverage
-npm run check          # 36 Playwright checks: PWA, offline, upload, alias search, plans, CSV, share card, desktop
+npm run check          # 47 Playwright checks: PWA, offline, upload, alias search, plans, CSV, share card, consent, legal pages, desktop
 npm run shots          # mobile screenshots of every screen, fails on console errors
 node scripts/shot-desktop.mjs   # desktop flow incl. 3D hero and share card
 npm run responsive     # 320/360/768/1024/1200 audit: overflow, labels, tap targets
@@ -131,10 +137,12 @@ The app, manifest, and service worker all derive their URLs from that one value,
 ```
 Pantrified/
   app/                  Next.js PWA (see app/README.md for the full map)
-    app/                layout, page, global styles and design tokens
-    components/         shell, screens, share card, icons, illustrations, three.js scene
-    lib/                copy (ID/EN dictionaries), ui provider, types, recipe data,
-                        ingredient search, detector, planner, storage
+    app/                layout, page, legal routes (/privasi, /syarat, /cookie),
+                        global styles and design tokens
+    components/         shell, screens, consent bar, legal page, share card, icons,
+                        illustrations, three.js scene
+    lib/                copy (ID/EN dictionaries), legal text, ui provider, types,
+                        recipe data, ingredient search, detector, planner, storage
     public/             manifest, service worker, icons
     scripts/            Playwright QA and screenshot scripts
   .github/workflows/    GitHub Pages build and deploy
@@ -152,7 +160,7 @@ This is a working portfolio MVP, not a launched product.
 - **Ingredient detection is simulated.** `lib/detect.ts` hashes the uploaded file and replays a seeded fridge scene. The image never leaves the device. The interface already consumes a `DetectionResult`, so a real model can replace it without touching the rest of the app.
 - **The recipe set is complete for M2:** 150 recipes and 150 dated price rows. Prices are a single sample table dated 2026-10-27, not a live feed.
 - **Only the 50 detector classes can come from a photo.** The other 100 pantry ingredients are searchable and usable in plans, but the simulated detector never returns them.
-- **No accounts, sync, or push notifications.** Data is per device and can be exported or deleted from Settings.
+- **No accounts, sync, or push notifications.** Data is per device and can be exported or deleted from Settings. Activity history stays off until consent is given, and delete-all returns the consent prompt.
 - **English translates the interface, not the recipe content.** Ingredient and dish names remain Indonesian so prices and market data stay consistent.
 - **Mobile Safari and Chrome are the targets.** The 3D hero is decorative and desktop-only; the app is fully usable without it.
 

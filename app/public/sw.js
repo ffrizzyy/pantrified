@@ -1,6 +1,6 @@
 const WORKER_PATH = self.location.pathname;
 const BASE = WORKER_PATH.slice(0, WORKER_PATH.lastIndexOf("/") + 1);
-const CACHE = "pantrified-v2";
+const CACHE = "pantrified-v3";
 const SHELL = [
   BASE,
   `${BASE}manifest.webmanifest`,
@@ -38,12 +38,14 @@ self.addEventListener("fetch", (event) => {
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
-        .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put(BASE, copy));
+        .then(async (response) => {
+          if (response.ok) {
+            const cache = await caches.open(CACHE);
+            cache.put(request, response.clone());
+          }
           return response;
         })
-        .catch(() => caches.match(BASE)),
+        .catch(async () => (await caches.match(request)) || caches.match(BASE)),
     );
     return;
   }

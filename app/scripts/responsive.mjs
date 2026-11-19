@@ -79,6 +79,10 @@ for (const width of WIDTHS) {
 
   await page.goto(BASE, { waitUntil: "networkidle" });
   await page.waitForTimeout(700);
+  if (await page.locator(".consent-bar").isVisible()) {
+    await page.getByRole("button", { name: "Nanti saja" }).click();
+    await page.waitForTimeout(250);
+  }
   await page.addStyleTag({
     content: `.toast { display: none !important; }
       .screen-inner, .item-row, .plan-card, .grocery-row { animation: none !important; }`,

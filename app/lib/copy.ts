@@ -231,7 +231,8 @@ const id = {
     title: "Pengaturan",
     sub: "Kelola data, tampilan, bahasa, dan alat masakmu.",
     analyticsTitle: "Bantu kembangkan aplikasi (Analitik)",
-    analyticsBody: "Nonaktif secara default. Tidak ada foto atau data pribadi yang dikirim.",
+    analyticsBody:
+      "Nonaktif secara default. Event hanya disimpan di perangkatmu dan tidak pernah diunggah.",
     events: (n: number) => `${n} aktivitas tersimpan di perangkatmu.`,
     staplesTitle: "Bumbu dasar",
     staplesBody: "Garam, gula, minyak, dan kecap tidak akan masuk daftar belanja.",
@@ -256,6 +257,28 @@ const id = {
     languageBody: "Ganti bahasa antarmuka. Nama resep dan bahan tetap dalam bahasa Indonesia.",
     languageId: "Bahasa Indonesia",
     languageEn: "English",
+    legalTitle: "Kebijakan & ketentuan",
+    legalPrivacy: "Kebijakan privasi",
+    legalTerms: "Syarat layanan",
+    legalCookies: "Kebijakan cookie",
+  },
+
+  consent: {
+    title: "Simpan riwayat aktivitas di perangkat ini?",
+    body: "Nonaktif secara default. Event sederhana tetap di perangkatmu dan tidak dikirim ke server.",
+    allow: "Izinkan",
+    later: "Nanti saja",
+    privacy: "Kebijakan privasi",
+  },
+
+  legal: {
+    eyebrow: "Dokumen",
+    updated: "Terakhir diperbarui",
+    backToApp: "Kembali ke aplikasi",
+    otherDocs: "Dokumen lain",
+    note: "Dokumen contoh untuk proyek portofolio, bukan nasihat hukum.",
+    openSource: "Kode sumber",
+    appliesTo: "Berlaku untuk demo Pantrified di GitHub Pages.",
   },
 
   sheets: {
@@ -607,7 +630,8 @@ export const en: Copy = {
     title: "Settings",
     sub: "Manage your data, appearance, language, and kitchen equipment.",
     analyticsTitle: "Help improve the app (Analytics)",
-    analyticsBody: "Off by default. No photos or personal data are uploaded.",
+    analyticsBody:
+      "Off by default. Events stay on your device and are never uploaded.",
     events: (n: number) => `${plural(n, "event", "events")} saved on your device.`,
     staplesTitle: "Everyday staples",
     staplesBody: "Salt, sugar, oil, and soy sauce never enter the grocery list.",
@@ -632,6 +656,28 @@ export const en: Copy = {
     languageBody: "Switch the interface language. Recipe and ingredient names stay in Indonesian.",
     languageId: "Bahasa Indonesia",
     languageEn: "English",
+    legalTitle: "Policies & terms",
+    legalPrivacy: "Privacy policy",
+    legalTerms: "Terms of use",
+    legalCookies: "Cookie policy",
+  },
+
+  consent: {
+    title: "Keep an activity history on this device?",
+    body: "Off by default. Simple events stay on your device and are never sent to a server.",
+    allow: "Allow",
+    later: "Not now",
+    privacy: "Privacy policy",
+  },
+
+  legal: {
+    eyebrow: "Document",
+    updated: "Last updated",
+    backToApp: "Back to the app",
+    otherDocs: "Other documents",
+    note: "Sample document for a portfolio project, not legal advice.",
+    openSource: "Source code",
+    appliesTo: "Applies to the Pantrified demo hosted on GitHub Pages.",
   },
 
   sheets: {

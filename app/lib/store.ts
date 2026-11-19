@@ -11,6 +11,7 @@ export const DEFAULT_PROFILE: Profile = {
   equipment: ["kompor", "wajan", "panci", "rice cooker"],
   staples: true,
   consent: false,
+  consentDecided: false,
 };
 
 export interface Stored {
@@ -27,8 +28,16 @@ export function load(): Stored {
     const raw = window.localStorage.getItem(KEY);
     if (!raw) return { profile: DEFAULT_PROFILE, events: [], items: [] };
     const parsed = JSON.parse(raw) as Partial<Stored>;
+    const storedProfile: Partial<Profile> = parsed.profile ?? {};
     return {
-      profile: { ...DEFAULT_PROFILE, ...(parsed.profile ?? {}) },
+      profile: {
+        ...DEFAULT_PROFILE,
+        ...storedProfile,
+        // Visitors who already allowed analytics before the first-run prompt existed
+        // should not be asked again.
+        consentDecided:
+          storedProfile.consentDecided ?? storedProfile.consent === true,
+      },
       events: Array.isArray(parsed.events) ? parsed.events : [],
       items: Array.isArray(parsed.items) ? parsed.items : [],
     };

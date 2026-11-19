@@ -9,7 +9,7 @@ const context = await browser.newContext({
 const page = await context.newPage();
 const errors = [];
 page.on("console", (m) => {
-  if (m.type() === "error") errors.push(m.text());
+  if (m.type() === "error") errors.push(`${m.text()} @ ${m.location().url}`);
 });
 page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
 
@@ -17,6 +17,52 @@ const check = (label, ok, extra = "") =>
   console.log(`${ok ? "PASS" : "FAIL"}  ${label}${extra ? ` — ${extra}` : ""}`);
 
 await page.goto(BASE, { waitUntil: "networkidle" });
+await page.waitForTimeout(400);
+
+// first-run consent
+const consentVisible = await page.locator(".consent-bar").isVisible();
+check("consent prompt appears on first visit", consentVisible);
+await page.getByRole("button", { name: "Nanti saja" }).click();
+await page.waitForTimeout(300);
+check("consent prompt dismissed", !(await page.locator(".consent-bar").isVisible()));
+const consentStored = await page.evaluate(() => {
+  const raw = localStorage.getItem("pantrified.v1");
+  return raw ? JSON.parse(raw).profile.consentDecided : null;
+});
+check("consent choice persists", consentStored === true, String(consentStored));
+
+// legal pages
+const legal = await context.newPage();
+const legalErrors = [];
+legal.on("pageerror", (e) => legalErrors.push(e.message));
+const privacyRes = await legal.goto(`${BASE}privasi/`, { waitUntil: "networkidle" });
+const privacyTitle = await legal.locator(".legal-title").textContent();
+check("privacy page loads", privacyRes?.status() === 200 && privacyTitle === "Kebijakan privasi", privacyTitle ?? "");
+const privacySections = await legal.locator(".legal-body section").count();
+check("privacy page has sections", privacySections >= 6, `${privacySections} sections`);
+await legal.getByRole("button", { name: "EN" }).click();
+await legal.waitForTimeout(200);
+check("legal page switches language", (await legal.locator(".legal-title").textContent()) === "Privacy policy");
+await legal.getByRole("button", { name: "ID" }).click();
+await legal.waitForTimeout(200);
+
+await context.setOffline(true);
+await legal.reload({ waitUntil: "domcontentloaded" });
+await legal.waitForTimeout(300);
+const offlineLegal = await legal.locator(".legal-title").textContent().catch(() => null);
+check("legal page works offline after a visit", offlineLegal === "Kebijakan privasi", String(offlineLegal));
+await context.setOffline(false);
+
+for (const [path, title] of [
+  ["syarat/", "Syarat layanan"],
+  ["cookie/", "Kebijakan cookie"],
+]) {
+  await legal.goto(`${BASE}${path}`, { waitUntil: "networkidle" });
+  const text = await legal.locator(".legal-title").textContent();
+  check(`${path} page loads`, text === title, text ?? "");
+}
+check("legal pages have no page errors", legalErrors.length === 0, legalErrors.join("; "));
+await legal.close();
 
 // manifest + icons
 const manifestHref = await page.getAttribute('link[rel="manifest"]', "href");
@@ -149,11 +195,16 @@ check("session resumes after reload", resume === 1, `${resume} resume button`);
 // clear data
 await page.locator(".tabbar .tab", { hasText: "Akun" }).click();
 await page.waitForTimeout(300);
+const legalLinks = await page.locator(".legal-links a").count();
+check("settings links legal pages", legalLinks === 3, `${legalLinks} links`);
 page.once("dialog", (d) => d.accept());
 await page.getByRole("button", { name: /Hapus semua data/ }).click();
 await page.waitForTimeout(400);
 const cleared = await page.locator(".wordmark").count();
 check("clear data returns home", cleared === 1);
+const consentReturned = await page.locator(".consent-bar").isVisible();
+check("consent returns after delete", consentReturned);
+if (consentReturned) await page.getByRole("button", { name: "Nanti saja" }).click();
 
 // low-confidence review state
 await page.locator(".sample-card").first().click();
@@ -175,6 +226,10 @@ desk.on("pageerror", (e) => errors.push(`desktop pageerror: ${e.message}`));
 
 await desk.goto(BASE, { waitUntil: "networkidle" });
 await desk.waitForTimeout(500);
+if (await desk.locator(".consent-bar").isVisible()) {
+  await desk.getByRole("button", { name: "Nanti saja" }).click();
+  await desk.waitForTimeout(200);
+}
 
 check("desktop sidebar visible", await desk.locator(".sidebar").isVisible());
 check("desktop tab bar hidden", !(await desk.locator(".tabbar").isVisible()));

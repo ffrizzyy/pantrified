@@ -93,11 +93,13 @@ export interface Profile {
   equipment: string[];
   staples: boolean;
   consent: boolean;
+  /** True once the visitor has answered the first-run consent prompt. */
+  consentDecided: boolean;
 }
 
 export interface FeedbackEvent {
   id: string;
-  type: "session_start" | "photo_uploaded" | "detection_shown" | "ingredient_edited" | "plan_shown" | "plan_selected" | "grocery_exported";
+  type: "session_start" | "photo_uploaded" | "detection_shown" | "ingredient_edited" | "plan_shown" | "plan_selected" | "grocery_exported" | "consent_changed";
   recipeId?: string;
   at: string;
 }

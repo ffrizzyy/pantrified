@@ -30,6 +30,11 @@ async function shot(name) {
 
 await page.goto(BASE, { waitUntil: "networkidle" });
 await page.waitForTimeout(700);
+if (await page.locator(".consent-bar").isVisible()) {
+  await page.screenshot({ path: "shots/00-consent.png" });
+  await page.getByRole("button", { name: "Nanti saja" }).click();
+  await page.waitForTimeout(300);
+}
 await shot("01-home");
 
 await page.locator(".sample-card").first().click();
@@ -105,6 +110,10 @@ console.log("sticky cta bottom:", ctaBox ? Math.round(ctaBox.y + ctaBox.height) 
 await page.evaluate(() => localStorage.clear());
 await page.reload({ waitUntil: "networkidle" });
 await page.waitForTimeout(500);
+if (await page.locator(".consent-bar").isVisible()) {
+  await page.getByRole("button", { name: "Nanti saja" }).click();
+  await page.waitForTimeout(250);
+}
 await page.locator(".tabbar .tab", { hasText: "Belanja" }).click();
 await page.waitForTimeout(400);
 await shot("12-empty");

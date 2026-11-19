@@ -9,6 +9,7 @@ import { DEFAULT_PROFILE, clear as clearStore, event as makeEvent, load, save } 
 import { useCopy, useUi } from "@/lib/ui";
 import type { DetectionResult, DetectedItem, FeedbackEvent, Plan, Profile } from "@/lib/types";
 import { AddItemSheet, EquipmentSheet, StartSheet, itemDefaults } from "./Sheet";
+import { ConsentBar } from "./ConsentBar";
 import { DesktopSidebar, type Screen } from "./DesktopSidebar";
 import { Icon, type IconName } from "./Icon";
 import { ShareCard } from "./ShareCard";
@@ -79,9 +80,13 @@ export default function App() {
     window.scrollTo(0, 0);
   }, [screen]);
 
-  const log = useCallback((type: FeedbackEvent["type"], recipeId?: string) => {
-    setEvents((prev) => [...prev, makeEvent(type, recipeId)].slice(-500));
-  }, []);
+  const log = useCallback(
+    (type: FeedbackEvent["type"], recipeId?: string) => {
+      if (!profile.consent) return;
+      setEvents((prev) => [...prev, makeEvent(type, recipeId)].slice(-500));
+    },
+    [profile.consent],
+  );
 
   const selectedPlan = useMemo(
     () => plans.find((plan) => plan.recipe.id === selectedId) ?? null,
@@ -112,6 +117,11 @@ export default function App() {
     },
     [log, startDetection],
   );
+
+  const answerConsent = useCallback((allow: boolean) => {
+    setProfile((prev) => ({ ...prev, consent: allow, consentDecided: true }));
+    if (allow) setEvents((prev) => [...prev, makeEvent("consent_changed")].slice(-500));
+  }, []);
 
   const startSample = useCallback(
     (id: string) => {
@@ -352,6 +362,10 @@ export default function App() {
             <TabButton key={item.id} item={item} active={tab === item.id} onClick={() => setScreen(item.id)} />
           ))}
         </nav>
+      )}
+
+      {hydrated && screen === "home" && !profile.consentDecided && (
+        <ConsentBar onAllow={() => answerConsent(true)} onLater={() => answerConsent(false)} />
       )}
 
       <StartSheet open={sheet === "start"} onClose={() => setSheet(null)} onDetect={startDetection} onUpload={onUpload} />
