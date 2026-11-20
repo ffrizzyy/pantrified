@@ -40,6 +40,7 @@ const privacyTitle = await legal.locator(".legal-title").textContent();
 check("privacy page loads", privacyRes?.status() === 200 && privacyTitle === "Kebijakan privasi", privacyTitle ?? "");
 const privacySections = await legal.locator(".legal-body section").count();
 check("privacy page has sections", privacySections >= 6, `${privacySections} sections`);
+check("legal eyebrow is visible", await legal.locator(".legal-eyebrow").isVisible());
 await legal.getByRole("button", { name: "EN" }).click();
 await legal.waitForTimeout(200);
 check("legal page switches language", (await legal.locator(".legal-title").textContent()) === "Privacy policy");

@@ -265,7 +265,7 @@ const id = {
 
   consent: {
     title: "Simpan riwayat aktivitas di perangkat ini?",
-    body: "Nonaktif secara default. Event sederhana tetap di perangkatmu dan tidak dikirim ke server.",
+    body: "Nonaktif secara default. Catatan aktivitas tetap di perangkatmu dan tidak dikirim ke server.",
     allow: "Izinkan",
     later: "Nanti saja",
     privacy: "Kebijakan privasi",
@@ -664,7 +664,7 @@ export const en: Copy = {
 
   consent: {
     title: "Keep an activity history on this device?",
-    body: "Off by default. Simple events stay on your device and are never sent to a server.",
+    body: "Off by default. An activity log stays on your device and is never sent to a server.",
     allow: "Allow",
     later: "Not now",
     privacy: "Privacy policy",

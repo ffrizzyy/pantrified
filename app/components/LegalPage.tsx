@@ -60,7 +60,7 @@ export function LegalPage({ kind }: { kind: LegalKind }) {
       </header>
 
       <main className="legal-main">
-        <p className="eyebrow legal-eyebrow">{copy.legal.eyebrow}</p>
+        <p className="legal-eyebrow">{copy.legal.eyebrow}</p>
         <h1 className="legal-title">{doc.title}</h1>
         <p className="legal-meta">
           {copy.legal.updated} {LEGAL_UPDATED}
@@ -70,6 +70,9 @@ export function LegalPage({ kind }: { kind: LegalKind }) {
         <p className="legal-intro">{doc.intro}</p>
 
         <nav className="legal-nav" aria-label={copy.legal.otherDocs}>
+          <span className="legal-nav-label" aria-hidden="true">
+            {copy.legal.otherDocs}
+          </span>
           {others.map((item) => (
             <a key={item} href={withBasePath(LEGAL_PATHS[item])}>
               {labels[item]}
