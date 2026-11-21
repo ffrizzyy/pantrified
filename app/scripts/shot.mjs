@@ -45,7 +45,7 @@ await page.getByRole("button", { name: /lanjut atur budget/i }).click();
 await page.waitForTimeout(400);
 await shot("03-constraints");
 
-await page.getByRole("button", { name: /buatkan 3 pilihan menu/i }).click();
+await page.getByRole("button", { name: /Buat 3 menu/i }).click();
 await page.waitForTimeout(700);
 await shot("04-plans");
 
@@ -54,11 +54,11 @@ await page.locator(".plan-card").nth(1).locator(".plan-foot .btn").click();
 await page.waitForTimeout(500);
 await shot("05-detail");
 
-await page.getByRole("button", { name: /daftar belanja/ }).click();
+await page.getByRole("button", { name: /Belanja/ }).click();
 await page.waitForTimeout(500);
 await shot("06-grocery");
 
-await page.getByRole("button", { name: /Bikin kartu belanja/ }).click();
+await page.getByRole("button", { name: /Kartu belanja/ }).click();
 await page.waitForTimeout(1300);
 await page.screenshot({ path: "shots/06b-share.png" });
 const shareDialog = await page.locator(".share-dialog").boundingBox();
@@ -89,7 +89,7 @@ console.log("console errors:", errors.length ? errors : "none");
 // sheets
 await page.goto(BASE, { waitUntil: "networkidle" });
 await page.waitForTimeout(500);
-await page.getByRole("button", { name: /Mulai dari Foto Kulkas/ }).click();
+await page.getByRole("button", { name: /Foto kulkas/ }).click();
 await page.waitForTimeout(400);
 await page.screenshot({ path: "shots/09-start-sheet.png" });
 await page.getByRole("button", { name: "Tutup" }).click();

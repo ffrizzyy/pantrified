@@ -97,7 +97,7 @@ for (const width of WIDTHS) {
   await page.waitForTimeout(300);
   await audit("constraints");
 
-  await page.getByRole("button", { name: /buatkan 3 pilihan menu/i }).click();
+  await page.getByRole("button", { name: /Buat 3 menu/ }).click();
   await page.waitForTimeout(500);
   await audit("plans");
 
@@ -105,7 +105,7 @@ for (const width of WIDTHS) {
   await page.waitForTimeout(400);
   await audit("detail");
 
-  const listButton = page.getByRole("button", { name: /daftar belanja/i }).last();
+  const listButton = page.getByRole("button", { name: /Belanja/ }).last();
   await listButton.click();
   await page.waitForTimeout(400);
   await audit("list");

@@ -28,12 +28,13 @@ export function Settings({
   const { copy, locale, theme, setTheme, setLocale } = useUi();
 
   return (
-    <div className="screen-inner">
+    <div className="screen-inner settings">
       <h1 className="screen-title">{copy.settings.title}</h1>
 
       <div className="settings-grid">
         <section className="settings-group">
           <h2 className="group-title desk">{copy.settings.sectionData}</h2>
+
           <section className="panel">
             <div className="panel-rows">
               <div className="switch-row">
@@ -78,7 +79,24 @@ export function Settings({
                 <Icon name="chevron" size={18} />
               </button>
             </div>
-            <p className="fine">{copy.settings.events(events)}</p>
+            <p className="fine panel-foot">{copy.settings.events(events)}</p>
+          </section>
+
+          <section className="panel">
+            <button type="button" className="row-button" onClick={onExport}>
+              <span>
+                <strong>{copy.settings.exportTitle}</strong>
+                <span className="muted">{copy.settings.exportBody}</span>
+              </span>
+              <Icon name="download" size={18} />
+            </button>
+            <button type="button" className="row-button danger" onClick={onClear}>
+              <span>
+                <strong>{copy.settings.deleteTitle}</strong>
+                <span className="muted">{copy.settings.deleteBody}</span>
+              </span>
+              <Icon name="trash" size={18} />
+            </button>
           </section>
         </section>
 
@@ -135,23 +153,6 @@ export function Settings({
                 </button>
               </div>
             </div>
-          </section>
-
-          <section className="panel">
-            <button type="button" className="row-button" onClick={onExport}>
-              <span>
-                <strong>{copy.settings.exportTitle}</strong>
-                <span className="muted">{copy.settings.exportBody}</span>
-              </span>
-              <Icon name="download" size={18} />
-            </button>
-            <button type="button" className="row-button danger" onClick={onClear}>
-              <span>
-                <strong>{copy.settings.deleteTitle}</strong>
-                <span className="muted">{copy.settings.deleteBody}</span>
-              </span>
-              <Icon name="trash" size={18} />
-            </button>
           </section>
 
           <section className="panel about">

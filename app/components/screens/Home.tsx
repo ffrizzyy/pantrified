@@ -1,28 +1,27 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { INGREDIENTS, RECIPES, SAMPLES } from "@/lib/data";
+import { SAMPLES } from "@/lib/data";
 import { withBasePath } from "@/lib/basePath";
-import { rp } from "@/lib/format";
 import { useCopy } from "@/lib/ui";
 import { useMediaQuery } from "@/lib/useMedia";
 import { FoodArt } from "../FoodArt";
-import { Icon } from "../Icon";
+import { Icon, type IconName } from "../Icon";
 
 const PantryScene = dynamic(() => import("../three/PantryScene"), { ssr: false });
+
+const STEP_ICONS: IconName[] = ["camera", "wallet", "basket"];
 
 export function Home({
   onStart,
   onSample,
   hasSession,
   onResume,
-  budget,
 }: {
   onStart: () => void;
   onSample: (id: string) => void;
   hasSession: boolean;
   onResume: () => void;
-  budget: number;
 }) {
   const copy = useCopy();
   const wide = useMediaQuery("(min-width: 1024px)");
@@ -48,9 +47,7 @@ export function Home({
         />
 
         <div className="hero-copy">
-          <span className="eyebrow">{copy.home.eyebrow}</span>
           <h1>{copy.home.heroTitle}</h1>
-          <p>{copy.home.heroBody}</p>
           <div className="hero-actions">
             <button type="button" className="btn btn-primary btn-lg" onClick={onStart}>
               <Icon name="camera" size={20} />
@@ -63,7 +60,6 @@ export function Home({
               </button>
             )}
           </div>
-          <p className="fine hero-fine">{copy.home.budgetNote(rp(budget))}</p>
         </div>
 
         <div className="hero-visual desk" aria-hidden={!wide}>
@@ -76,7 +72,7 @@ export function Home({
       <section className="home-section">
         <div className="section-head">
           <h2>{copy.home.samplesTitle}</h2>
-          <span className="muted small">{copy.home.samplesNote}</span>
+          <span className="chip chip-static chip-mini">{copy.home.samplesNote}</span>
         </div>
         <div className="hscroll" role="list">
           {SAMPLES.map((sample) => {
@@ -96,7 +92,6 @@ export function Home({
                   <span className="sample-scrim" aria-hidden="true" />
                   <span className="sample-title">{meta.label}</span>
                 </span>
-                <span className="sample-note">{meta.note}</span>
               </button>
             );
           })}
@@ -110,24 +105,14 @@ export function Home({
         <ol className="steps-list">
           {copy.home.how.map((step, index) => (
             <li key={step.title}>
-              <span className="step-num">{index + 1}</span>
-              <span>
-                <strong>{step.title}</strong>
-                <span className="muted">{step.body}</span>
+              <span className="step-icon" aria-hidden="true">
+                <Icon name={STEP_ICONS[index] ?? "leaf"} size={18} />
               </span>
+              <strong>{step.title}</strong>
             </li>
           ))}
         </ol>
       </section>
-
-      <div className="stats-row desk">
-        {copy.home.stats(RECIPES.length, INGREDIENTS.length).map((stat) => (
-          <div key={stat.label} className="stat">
-            <strong>{stat.value}</strong>
-            <span>{stat.label}</span>
-          </div>
-        ))}
-      </div>
     </div>
   );
 }

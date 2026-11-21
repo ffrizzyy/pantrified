@@ -110,7 +110,6 @@ export function StartSheet({
               </span>
               <span className="start-text">
                 <strong>{meta.label}</strong>
-                <span>{meta.note}</span>
               </span>
               <Icon name="chevron" size={18} />
             </button>

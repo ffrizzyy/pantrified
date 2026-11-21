@@ -271,7 +271,6 @@ export default function App() {
               onSample={startSample}
               hasSession={items.length > 0}
               onResume={resume}
-              budget={profile.budget}
             />
           )}
 
