@@ -61,7 +61,7 @@ export function UiProvider({ children }: { children: React.ReactNode }) {
     root.dataset.theme = theme;
     root.style.colorScheme = theme;
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-    if (meta) meta.content = theme === "dark" ? "#15180b" : "#fffff0";
+    if (meta) meta.content = theme === "dark" ? "#121a16" : "#f7f1e7";
     if (!ready) return;
     try {
       window.localStorage.setItem(THEME_KEY, theme);

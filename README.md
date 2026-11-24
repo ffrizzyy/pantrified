@@ -56,7 +56,7 @@ Pantrified does exactly that, in Indonesian or English, with Jakarta price data.
 - **Light and dark, Indonesian or English.** Light mode is the default for everyone. Both preferences live in Settings and persist on the device; the English interface translates UI copy only, while recipe and ingredient names stay Indonesian.
 - **Local-first and offline-ready.** No account, no backend, no upload. State lives in `localStorage`; the service worker keeps the shell usable offline.
 - **Consent before anything is recorded.** Activity history is off until the user allows it in a first-run prompt or Settings, and the toggle says plainly that events stay on the device. Privacy, terms, and cookie pages ship in both languages at `/privasi/`, `/syarat/`, and `/cookie/`.
-- **Designed for Indonesian kitchens.** Indonesian copy, rupiah formatting, local dishes and ingredients, and a fresh market visual language: cream paper, olive, sage, and orange in light mode, olive-black and lime in dark mode, Fraunces headings, Plus Jakarta Sans UI.
+- **Designed for Indonesian kitchens.** Indonesian copy, rupiah formatting, local dishes and ingredients, and a calm market visual language: warm bone paper, deep sea green, tomato, and saffron in light mode; deep forest, sea-glass green, and coral in dark mode, Newsreader headings, Manrope UI.
 - **Two real layouts.** A 390px-first mobile flow with a tab bar and sticky CTAs, and a desktop shell from 1024px with a sidebar, rails, a three.js pantry still-life, and a two- or three-column plan grid.
 - **Finishing touches that ship.** The app icon doubles as the in-page logo, sample fridges use emoji cards, and exports cover WhatsApp text, CSV, a 1080×1350 fabric.js share card, analytics consent, data export, and delete-everything.
 

@@ -1,21 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Manrope, Newsreader } from "next/font/google";
 import { Pwa } from "@/components/Pwa";
 import { withBasePath } from "@/lib/basePath";
 import "./globals.css";
 
-const sans = Plus_Jakarta_Sans({
+const sans = Manrope({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
   weight: ["400", "500", "600", "700", "800"],
 });
 
-const display = Fraunces({
+const display = Newsreader({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
-  weight: ["600", "700"],
+  weight: ["500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -37,13 +37,13 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   // Light is the product default; `UiProvider` swaps this meta when dark is chosen.
-  themeColor: "#fffff0",
+  themeColor: "#f7f1e7",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
 };
 
-const themeBoot = `(function(){try{var d=document.documentElement;var t=localStorage.getItem("pantrified.theme");var dark=t==="dark";d.dataset.theme=dark?"dark":"light";d.style.colorScheme=dark?"dark":"light";var setMeta=function(){var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=dark?"#15180b":"#fffff0";};setMeta();document.addEventListener("DOMContentLoaded",setMeta);var l=localStorage.getItem("pantrified.locale");if(l==="en"||l==="id")d.lang=l;}catch(e){}})();`;
+const themeBoot = `(function(){try{var d=document.documentElement;var t=localStorage.getItem("pantrified.theme");var dark=t==="dark";d.dataset.theme=dark?"dark":"light";d.style.colorScheme=dark?"dark":"light";var setMeta=function(){var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=dark?"#121a16":"#f7f1e7";};setMeta();document.addEventListener("DOMContentLoaded",setMeta);var l=localStorage.getItem("pantrified.locale");if(l==="en"||l==="id")d.lang=l;}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

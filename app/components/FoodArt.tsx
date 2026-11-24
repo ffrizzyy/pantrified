@@ -1,12 +1,12 @@
 ﻿import { useId } from "react";
 
 const PALETTES: [string, string][] = [
-  ["#4F6214", "#8AA624"],
-  ["#A86100", "#FEA405"],
-  ["#6E861C", "#A4BE3A"],
-  ["#7C8B58", "#B7C596"],
-  ["#3F500E", "#718813"],
-  ["#7A5A18", "#C08A24"],
+  ["#1B5648", "#3F8B73"],
+  ["#A83B25", "#D9674A"],
+  ["#226B5C", "#5FA890"],
+  ["#4A6657", "#83A08E"],
+  ["#123F36", "#B0492D"],
+  ["#6E4A2B", "#C08A4A"],
 ];
 
 const GLYPHS = [
@@ -87,7 +87,7 @@ export function FoodArt({
       )}
       <g
         fill="none"
-        stroke={plain ? "currentColor" : "#FFFFF0"}
+        stroke={plain ? "currentColor" : "#FBF7EE"}
         strokeWidth={plain ? 2.4 : 3.2}
         strokeLinecap="round"
         strokeLinejoin="round"
