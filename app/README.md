@@ -62,8 +62,10 @@ app/
                   ui (theme + locale provider), types, data (150 ingredients,
                   150 recipes, 150 prices), ingredients (alias search), basePath,
                   detect, plan, format, store, useMedia
-  public/         manifest, service worker, icon.svg (logo and favicon)
-  scripts/        make_icons.py, validate-data.ts, shot.mjs, shot-desktop.mjs, check.mjs, responsive.mjs
+  public/         manifest, service worker, icon.svg (logo and favicon),
+                  PNG icons incl. apple-touch-icon and maskable, og.png link card
+  scripts/        make_icons.py, make_og.mjs, validate-data.ts, shot.mjs,
+                  shot-desktop.mjs, check.mjs, responsive.mjs, mobile-safari.mjs
 ```
 
 ## Copy, graphics, and motion
@@ -72,7 +74,7 @@ app/
 - **Theme and language are device preferences.** `lib/ui.tsx` stores `pantrified.theme` and `pantrified.locale`, updates `<html lang>` and `data-theme`, and keeps light mode as the default until the user chooses dark. A small pre-hydration script in `app/layout.tsx` applies both before first paint.
 - **Consent gates the activity log.** `profile.consent` defaults to `false`, and `log()` records nothing until it is true. A first-run bar on Home asks once; the answer is remembered in `profile.consentDecided`. Settings can change it later, and delete-all clears both so the prompt returns. Nothing leaves the device either way.
 - **Policies are static pages, not part of the app shell.** `lib/legal.ts` holds the ID/EN privacy, terms, and cookie text, `components/LegalPage.tsx` renders it with its own top bar and language switch, and the routes are `/privasi/`, `/syarat/`, and `/cookie/`. Settings links to all three. The service worker caches each visited page, so they open offline after the first visit.
-- **The app icon is the logo.** `public/icon.svg` is the favicon, the mobile home mark, and the desktop sidebar mark, so branding stays consistent with the installed app.
+- **The app icon is the logo.** `public/icon.svg` is the favicon, the mobile home mark, and the desktop sidebar mark, so branding stays consistent with the installed app. `scripts/make_icons.py` draws the PNG set from the same bowl mark: 192/512 `any`, a 180 apple-touch-icon, and a 512 maskable build with the art enlarged into Android's safe circle. `scripts/make_og.mjs` renders `public/og.png`, the 1200×630 link card, from the built latin fonts so previews keep Newsreader and Manrope.
 - **Sample fridges use emoji cards.** The three sample-card illustrations and start-sheet thumbnails are emoji (`🍳`, `🍚`, `🥗`) defined with the sample labels in `lib/copy.ts`, so they translate with the interface.
 - **Ingredient search understands aliases.** `lib/ingredients.ts` normalizes case, punctuation, and spacing, then matches names and aliases such as `tempeh`, `chayote`, or `scallion`, so English or informal Indonesian still finds the right row.
 - **The data is validated before every build.** `scripts/validate-data.ts` checks unique IDs and titles, units, categories, allergens, price arithmetic, price dates, known ingredients, positive quantities, equipment, step counts, and ingredient coverage. Structural errors fail the build; targets not yet met are warnings.
@@ -88,21 +90,30 @@ app/
 npm run validate:data          # data integrity: IDs, units, prices, dates, coverage
 node scripts/shot.mjs          # mobile flow incl. empty state, writes shots/*.png, fails on console errors
 node scripts/shot-desktop.mjs  # 1440×900 flow incl. 3D hero and share card, writes shots/desk-*.png
-node scripts/check.mjs         # 47 checks: PWA, offline, flow, clipboard, CSV, persistence,
+node scripts/check.mjs         # 49 checks: PWA, offline, flow, clipboard, CSV, persistence,
                                # review states, alias search, plan labels, consent bar,
                                # legal pages, desktop shell, 3D canvas, share card size
                                # + PNG download
 node scripts/responsive.mjs    # 320/360/768/1024/1200 audit: overflow, label, target size,
                                # writes shots/resp-*.png
+node scripts/mobile-safari.mjs # iPhone 13 WebKit: visible viewport, safe-area inset,
+                               # tap highlight, per-screen overflow, console errors
 ```
 
-All four expect the static build to be served at http://127.0.0.1:4173/ by default. To use another port, set `BASE_URL`:
+All of them expect the static build to be served at http://127.0.0.1:4173/ by default. To use another port, set `BASE_URL`:
 
 ```powershell
 $env:BASE_URL='http://127.0.0.1:4174/'; node scripts/check.mjs
 ```
 
-Run them one at a time: `python -m http.server` is single-threaded, so parallel browsers stall and time out. The screenshots are written to `app/shots/`.
+Run them one at a time: `python -m http.server` is single-threaded, so parallel browsers stall and time out. The screenshots are written to `app/shots/`. The WebKit pass needs `npx playwright install webkit` once; the other scripts use the Chromium build.
+
+The link card is a build artifact generated from the export, so regenerate it after a type or palette change:
+
+```powershell
+npm run build
+node scripts/make_og.mjs
+```
 
 ## Known gaps
 

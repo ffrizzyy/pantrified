@@ -58,7 +58,7 @@ Pantrified does exactly that, in Indonesian or English, with Jakarta price data.
 - **Consent before anything is recorded.** Activity history is off until the user allows it in a first-run prompt or Settings, and the toggle says plainly that events stay on the device. Privacy, terms, and cookie pages ship in both languages at `/privasi/`, `/syarat/`, and `/cookie/`.
 - **Designed for Indonesian kitchens.** Indonesian copy, rupiah formatting, local dishes and ingredients, and a calm market visual language: warm bone paper, deep sea green, tomato, and saffron in light mode; deep forest, sea-glass green, and coral in dark mode, Newsreader headings, Manrope UI.
 - **Two real layouts.** A 390px-first mobile flow with a tab bar and sticky CTAs, and a desktop shell from 1024px with a sidebar, rails, a three.js pantry still-life, and a two- or three-column plan grid.
-- **Finishing touches that ship.** The app icon doubles as the in-page logo, sample fridges use emoji cards, and exports cover WhatsApp text, CSV, a 1080×1350 fabric.js share card, analytics consent, data export, and delete-everything.
+- **Finishing touches that ship.** The app icon doubles as the in-page logo, a 1200×630 link-preview card carries the same palette into shared links, sample fridges use emoji cards, and exports cover WhatsApp text, CSV, a 1080×1350 fabric.js share card, analytics consent, data export, and delete-everything.
 
 ## Knowledge base
 
@@ -84,7 +84,7 @@ npm run validate:data
 | Share card | fabric.js, drawn locally at 1080×1350 and exported as PNG |
 | Persistence | `localStorage` (`pantrified.v1`, plus theme and locale keys), service worker, web app manifest |
 | Hosting | GitHub Pages via GitHub Actions, built with `/pantrified` base path |
-| QA | Data validator before every build, 47 Playwright flow/offline/PWA/consent checks, responsive audit at 320–1200px |
+| QA | Data validator before every build, 49 Playwright flow/offline/PWA/consent checks, a WebKit iPhone pass, responsive audit at 320–1200px |
 
 There are no runtime environment variables, API keys, or servers. Any static host works; installability needs HTTPS or `localhost`.
 
@@ -111,10 +111,11 @@ npm run preview        # serves out/ at http://127.0.0.1:4173/
 ```bash
 cd app
 npm run validate:data  # ingredients, prices, recipes: IDs, units, price math, coverage
-npm run check          # 47 Playwright checks: PWA, offline, upload, alias search, plans, CSV, share card, consent, legal pages, desktop
+npm run check          # 49 Playwright checks: PWA, offline, upload, alias search, plans, CSV, share card, consent, legal pages, desktop
 npm run shots          # mobile screenshots of every screen, fails on console errors
 node scripts/shot-desktop.mjs   # desktop flow incl. 3D hero and share card
 npm run responsive     # 320/360/768/1024/1200 audit: overflow, labels, tap targets
+npm run safari         # iPhone 13 WebKit pass: safe-area, viewport height, tap targets
 ```
 
 All scripts accept `BASE_URL` (default `http://127.0.0.1:4173/`). Run them one at a time; the bundled Python preview server is single-threaded.

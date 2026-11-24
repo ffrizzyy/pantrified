@@ -151,7 +151,7 @@ const id = {
     tabsLabel: "Detail resep",
     tabIngredients: "Bahan",
     tabSteps: "Cara masak",
-    priceNote: (servings: number) => `Estimasi ${servings} porsi. Bumbu dasar sudah ada.`,
+    priceNote: (servings: number) => `Estimasi ${servings} porsi.`,
     cta: (cost: string | null) => (cost ? `Belanja · ${cost}` : "Lihat daftar belanja"),
     meta: (servings: number, minutes: number, kcal: number) =>
       `${servings} porsi · ${minutes} mnt · ${kcal} kkal`,
@@ -487,7 +487,7 @@ export const en: Copy = {
     tabsLabel: "Recipe details",
     tabIngredients: "Ingredients",
     tabSteps: "How to cook",
-    priceNote: (servings: number) => `Estimate for ${plural(servings, "serving", "servings")}. Staples included.`,
+    priceNote: (servings: number) => `Estimate for ${plural(servings, "serving", "servings")}.`,
     cta: (cost: string | null) => (cost ? `Shop · ${cost}` : "View grocery list"),
     meta: (servings: number, minutes: number, kcal: number) =>
       `${plural(servings, "serving", "servings")} · ${minutes} min · ${kcal} kcal`,

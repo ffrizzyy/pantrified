@@ -8,20 +8,26 @@ const sans = Manrope({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const display = Newsreader({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
-  weight: ["500", "600", "700"],
+  weight: ["600", "700"],
 });
 
+const shareTitle = "Pantrified — masak dari isi kulkas";
+const shareDescription =
+  "Foto kulkas jadi tiga rencana makan dan satu daftar belanja sesuai budget.";
+
 export const metadata: Metadata = {
+  // Absolute origin so shared links resolve even though the app lives under a subpath.
+  metadataBase: new URL("https://ffrizzyy.github.io"),
   title: "Pantrified",
   applicationName: "Pantrified",
-  description: "Foto kulkas jadi tiga rencana makan dan satu daftar belanja sesuai budget.",
+  description: shareDescription,
   manifest: withBasePath("/manifest.webmanifest"),
   appleWebApp: {
     capable: true,
@@ -31,7 +37,29 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
   icons: {
     icon: [{ url: withBasePath("/icon.svg"), type: "image/svg+xml" }],
-    apple: withBasePath("/icon-192.png"),
+    apple: withBasePath("/apple-touch-icon.png"),
+  },
+  openGraph: {
+    type: "website",
+    siteName: "Pantrified",
+    locale: "id_ID",
+    url: withBasePath("/"),
+    title: shareTitle,
+    description: shareDescription,
+    images: [
+      {
+        url: withBasePath("/og.png"),
+        width: 1200,
+        height: 630,
+        alt: "Pantrified: masak dari isi kulkas.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: shareTitle,
+    description: shareDescription,
+    images: [withBasePath("/og.png")],
   },
 };
 

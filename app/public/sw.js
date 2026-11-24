@@ -1,12 +1,14 @@
 const WORKER_PATH = self.location.pathname;
 const BASE = WORKER_PATH.slice(0, WORKER_PATH.lastIndexOf("/") + 1);
-const CACHE = "pantrified-v3";
+const CACHE = "pantrified-v4";
 const SHELL = [
   BASE,
   `${BASE}manifest.webmanifest`,
   `${BASE}icon.svg`,
   `${BASE}icon-192.png`,
   `${BASE}icon-512.png`,
+  `${BASE}icon-maskable-512.png`,
+  `${BASE}apple-touch-icon.png`,
 ];
 
 self.addEventListener("install", (event) => {

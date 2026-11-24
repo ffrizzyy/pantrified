@@ -7,7 +7,7 @@
   --primary-hover: #17493f;
   --primary-deep: #0f3830;
   --on-primary: #fbf7ee;
-  --accent: #c0452a;
+  --accent: #b23f26;
   --accent-bright: #e7a63c;
   --accent-ink: #8f351f;
   --danger: #a83228;
@@ -44,6 +44,7 @@
   --shadow-raised: 0 1px 2px rgba(23, 32, 27, 0.1), 0 0 0 1px rgba(23, 32, 27, 0.04);
   --shadow-lift: 0 20px 48px rgba(31, 42, 36, 0.18);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
   --tab-height: 66px;
   --font-ui: var(--font-sans), "Manrope", system-ui, -apple-system, sans-serif;
   --font-serif: var(--font-display), Newsreader, Georgia, serif;
@@ -122,6 +123,7 @@ body {
 
 html {
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -213,7 +215,7 @@ a {
 }
 
 .screen-inner {
-  padding: 18px var(--space-5) 40px;
+  padding: calc(18px + var(--safe-top)) var(--space-5) 40px;
 }
 
 .screen-title {
@@ -701,7 +703,7 @@ a {
 
 .icon-btn.on-photo {
   position: absolute;
-  top: 14px;
+  top: calc(14px + var(--safe-top));
   left: 14px;
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(8px);
@@ -2030,7 +2032,7 @@ a {
   gap: 12px 18px;
   max-width: 720px;
   margin: 0 auto;
-  padding: 18px var(--space-5);
+  padding: calc(18px + var(--safe-top)) var(--space-5) 18px;
 }
 
 .legal-brand {
