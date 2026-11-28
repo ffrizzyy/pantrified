@@ -65,7 +65,8 @@ app/
   public/         manifest, service worker, icon.svg (logo and favicon),
                   PNG icons incl. apple-touch-icon and maskable, og.png link card
   scripts/        make_icons.py, make_og.mjs, validate-data.ts, shot.mjs,
-                  shot-desktop.mjs, check.mjs, responsive.mjs, mobile-safari.mjs
+                  shot-desktop.mjs, check.mjs, responsive.mjs, mobile-safari.mjs,
+                  a11y.mjs
 ```
 
 ## Copy, graphics, and motion
@@ -98,6 +99,9 @@ node scripts/responsive.mjs    # 320/360/768/1024/1200 audit: overflow, label, t
                                # writes shots/resp-*.png
 node scripts/mobile-safari.mjs # iPhone 13 WebKit: visible viewport, safe-area inset,
                                # tap highlight, per-screen overflow, console errors
+node scripts/a11y.mjs          # axe-core WCAG 2.1 A/AA: every screen, light/dark,
+                               # ID/EN, open sheet and share dialog, desktop shell;
+                               # fails on any critical or serious violation
 ```
 
 All of them expect the static build to be served at http://127.0.0.1:4173/ by default. To use another port, set `BASE_URL`:

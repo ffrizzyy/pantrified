@@ -84,7 +84,7 @@ npm run validate:data
 | Share card | fabric.js, drawn locally at 1080×1350 and exported as PNG |
 | Persistence | `localStorage` (`pantrified.v1`, plus theme and locale keys), service worker, web app manifest |
 | Hosting | GitHub Pages via GitHub Actions, built with `/pantrified` base path |
-| QA | Data validator before every build, 56 Playwright flow/offline/PWA/consent checks, a WebKit iPhone pass, responsive audit at 320–1200px |
+| QA | Data validator before every build, 56 Playwright flow/offline/PWA/consent checks, an axe-core WCAG 2.1 A/AA audit with zero critical issues, a WebKit iPhone pass, responsive audit at 320–1200px |
 
 There are no runtime environment variables, API keys, or servers. Any static host works; installability needs HTTPS or `localhost`.
 
@@ -112,6 +112,7 @@ npm run preview        # serves out/ at http://127.0.0.1:4173/
 cd app
 npm run validate:data  # ingredients, prices, recipes: IDs, units, price math, coverage
 npm run check          # 56 Playwright checks: PWA, offline, upload, alias search, plans, CSV, share card, consent, legal pages, desktop
+npm run a11y           # axe-core WCAG 2.1 A/AA audit on every screen, theme and locale; fails on critical or serious
 npm run shots          # mobile screenshots of every screen, fails on console errors
 node scripts/shot-desktop.mjs   # desktop flow incl. 3D hero and share card
 npm run responsive     # 320/360/768/1024/1200 audit: overflow, labels, tap targets
