@@ -27,6 +27,10 @@ export function LegalPage({ kind }: { kind: LegalKind }) {
 
   return (
     <div className="legal-page">
+      <a className="skip-link" href="#main">
+        {copy.nav.skip}
+      </a>
+
       <header className="legal-bar">
         <a className="legal-brand" href={withBasePath("/")}>
           <img className="brand-icon" src={withBasePath("/icon.svg")} alt="" width={32} height={32} />
@@ -59,7 +63,7 @@ export function LegalPage({ kind }: { kind: LegalKind }) {
         </div>
       </header>
 
-      <main className="legal-main">
+      <main className="legal-main" id="main" tabIndex={-1}>
         <p className="legal-eyebrow">{copy.legal.eyebrow}</p>
         <h1 className="legal-title">{doc.title}</h1>
         <p className="legal-meta">

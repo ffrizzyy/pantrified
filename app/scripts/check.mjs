@@ -31,6 +31,29 @@ const consentStored = await page.evaluate(() => {
 });
 check("consent choice persists", consentStored === true, String(consentStored));
 
+// skip link (fresh load so tab order starts at the top of the document)
+await page.reload({ waitUntil: "networkidle" });
+await page.waitForTimeout(300);
+await page.keyboard.press("Tab");
+await page.waitForTimeout(250);
+await page
+  .waitForFunction(() => (document.querySelector(".skip-link")?.getBoundingClientRect().top ?? -1) >= 0, { timeout: 2000 })
+  .catch(() => {});
+const skipLink = await page.evaluate(() => {
+  const el = document.querySelector(".skip-link");
+  const box = el?.getBoundingClientRect();
+  return {
+    focused: document.activeElement === el,
+    top: Math.round(box?.top ?? -999),
+    label: el?.textContent?.trim() ?? "",
+  };
+});
+check("skip link is the first tab stop", skipLink.focused && skipLink.top >= 0, `${skipLink.label} @${skipLink.top}px`);
+await page.keyboard.press("Enter");
+await page.waitForTimeout(250);
+const skippedTo = await page.evaluate(() => document.activeElement?.id ?? "");
+check("skip link focuses main", skippedTo === "main", skippedTo || "nothing");
+
 // legal pages
 const legal = await context.newPage();
 const legalErrors = [];
@@ -144,9 +167,17 @@ await page.getByRole("button", { name: /Alat masak/ }).click();
 await page.waitForTimeout(300);
 const sheetTitle = await page.locator(".sheet h2").textContent();
 check("equipment sheet opens", sheetTitle === "Alat masak", String(sheetTitle));
+const sheetFocused = await page.evaluate(() => document.activeElement?.closest(".sheet") !== null);
+check("sheet takes focus on open", sheetFocused);
+await page.keyboard.press("Shift+Tab");
+await page.waitForTimeout(100);
+const sheetTrapped = await page.evaluate(() => document.activeElement?.closest(".sheet") !== null);
+check("sheet keeps tab focus inside", sheetTrapped);
 await page.locator(".chip-grid .chip", { hasText: "oven" }).click();
-await page.getByRole("button", { name: "Selesai" }).click();
+await page.keyboard.press("Escape");
 await page.waitForTimeout(300);
+const sheetOpener = await page.evaluate(() => document.activeElement?.textContent?.trim() ?? "");
+check("focus returns to the sheet opener", sheetOpener.includes("Alat masak"), sheetOpener);
 
 // budget formatting
 const budget = page.locator("#budget");
@@ -258,6 +289,10 @@ await desk.getByRole("button", { name: /Kartu belanja/ }).click();
 await desk.waitForTimeout(1400);
 
 check("desktop share dialog opens", await desk.locator(".share-dialog").isVisible());
+await desk.keyboard.press("Shift+Tab");
+await desk.waitForTimeout(150);
+const shareTrapped = await desk.evaluate(() => document.activeElement?.closest(".share-dialog") !== null);
+check("share dialog keeps tab focus inside", shareTrapped);
 const shareCanvas = await desk.locator(".share-canvas").evaluate((el) => ({ w: el.width, h: el.height }));
 check("share card is 1080x1350", shareCanvas.w === 1080 && shareCanvas.h === 1350, `${shareCanvas.w}x${shareCanvas.h}`);
 
@@ -269,6 +304,8 @@ check("share card downloads", png.suggestedFilename().endsWith(".png"), png.sugg
 await desk.keyboard.press("Escape");
 await desk.waitForTimeout(300);
 check("escape closes share dialog", (await desk.locator(".share-dialog").count()) === 0);
+const shareOpener = await desk.evaluate(() => document.activeElement?.textContent?.trim() ?? "");
+check("share dialog returns focus", shareOpener.includes("Kartu belanja"), shareOpener || "nothing");
 
 await deskContext.close();
 

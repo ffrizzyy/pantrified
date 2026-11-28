@@ -5,6 +5,7 @@ import type { StaticCanvas } from "fabric";
 import type { Copy } from "@/lib/copy";
 import { dateLabel, qty, rp } from "@/lib/format";
 import { useUi, type Theme } from "@/lib/ui";
+import { useDialog } from "@/lib/useDialog";
 import type { Plan } from "@/lib/types";
 import { Icon } from "./Icon";
 
@@ -395,6 +396,7 @@ export function ShareCard({
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const fabricRef = useRef<StaticCanvas | null>(null);
+  const dialogRef = useDialog<HTMLDivElement>(open, onClose);
   const { copy, locale, theme: appTheme } = useUi();
   const [theme, setTheme] = useState<Theme>(appTheme);
   const [ready, setReady] = useState(false);
@@ -440,19 +442,6 @@ export function ShareCard({
     };
   }, [open, plan, theme, priceDate, copy, locale]);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [open, onClose]);
-
   const download = () => {
     const canvas = fabricRef.current;
     if (!canvas) return;
@@ -472,6 +461,8 @@ export function ShareCard({
         role="dialog"
         aria-modal="true"
         aria-label={copy.share.title}
+        tabIndex={-1}
+        ref={dialogRef}
         onClick={(event) => event.stopPropagation()}
       >
         <header className="share-head">

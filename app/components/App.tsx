@@ -236,6 +236,10 @@ export default function App() {
 
   return (
     <div className={`app ${showTabs ? "with-tabs" : ""}`}>
+      <a className="skip-link" href="#main">
+        {copy.nav.skip}
+      </a>
+
       <DesktopSidebar
         screen={screen}
         onNavigate={setScreen}
@@ -264,7 +268,7 @@ export default function App() {
           </div>
         </header>
 
-        <main className="main">
+        <main className="main" id="main" tabIndex={-1}>
           {screen === "home" && (
             <Home
               onStart={() => setSheet("start")}

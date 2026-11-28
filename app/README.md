@@ -90,7 +90,7 @@ app/
 npm run validate:data          # data integrity: IDs, units, prices, dates, coverage
 node scripts/shot.mjs          # mobile flow incl. empty state, writes shots/*.png, fails on console errors
 node scripts/shot-desktop.mjs  # 1440×900 flow incl. 3D hero and share card, writes shots/desk-*.png
-node scripts/check.mjs         # 49 checks: PWA, offline, flow, clipboard, CSV, persistence,
+node scripts/check.mjs         # 56 checks: PWA, offline, flow, clipboard, CSV, persistence,
                                # review states, alias search, plan labels, consent bar,
                                # legal pages, desktop shell, 3D canvas, share card size
                                # + PNG download

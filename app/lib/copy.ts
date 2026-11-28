@@ -23,6 +23,7 @@ const id = {
 
   nav: {
     label: "Navigasi utama",
+    skip: "Lompat ke konten utama",
     home: "Beranda",
     plans: "Menu",
     list: "Belanja",
@@ -359,6 +360,7 @@ export const en: Copy = {
 
   nav: {
     label: "Main navigation",
+    skip: "Skip to main content",
     home: "Home",
     plans: "Menu",
     list: "Grocery",

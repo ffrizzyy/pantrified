@@ -1,10 +1,11 @@
 ﻿"use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { EQUIPMENT, SAMPLES, ingredientById } from "@/lib/data";
 import { detectSample } from "@/lib/detect";
 import { searchIngredients } from "@/lib/ingredients";
 import { useCopy } from "@/lib/ui";
+import { useDialog } from "@/lib/useDialog";
 import type { DetectionResult } from "@/lib/types";
 import { Icon } from "./Icon";
 
@@ -20,21 +21,7 @@ export function Sheet({
   children: React.ReactNode;
 }) {
   const copy = useCopy();
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    ref.current?.focus();
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [open, onClose]);
+  const ref = useDialog<HTMLDivElement>(open, onClose);
 
   if (!open) return null;
 
