@@ -10,6 +10,7 @@ Pantrified is a mobile-first PWA for students and young professionals who open t
 [![React](https://img.shields.io/badge/React-19-087ea4?logo=react&logoColor=white)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![PWA](https://img.shields.io/badge/PWA-offline--ready-5a0fc8)](https://web.dev/progressive-web-apps)
+[![Deploy](https://github.com/ffrizzyy/pantrified/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/ffrizzyy/pantrified/actions/workflows/deploy-pages.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2f6b4f)](LICENSE)
 
 ![Pantrified desktop home screen](docs/screenshots/desktop-home.png)
